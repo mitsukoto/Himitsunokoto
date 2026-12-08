@@ -1,0 +1,21 @@
+{
+  "name": "himitsunokoto",
+  "version": "1.0.0",
+  "description": "",
+  "main": "admin.js",
+  "scripts": {
+    "dev": "vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-image": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1"
+  }
+}

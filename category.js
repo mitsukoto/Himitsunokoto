@@ -1,0 +1,207 @@
+
+const categories = {
+  dream: {
+    title: "夢向設定",
+    description: "關於我們。"
+  },
+
+  story: {
+    title: "主要劇情",
+    description: "我們的相遇，以及那之後的故事。"
+  },
+
+  writing: {
+    title: "文字創作",
+    description: "書寫下的那些回憶。"
+  },
+
+  gallery: {
+    title: "記憶迴廊",
+    description: "內心珍藏的點點滴滴。"
+  },
+
+  birthday: {
+    title: "三月的生日慶祝",
+    description: "為獨屬於你的日子獻上祝福。"
+  },
+
+  memories: {
+    title: "值得紀念的日子",
+    description: "也許一生都不會忘記的、重要的日子。"
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const categoryName = params.get("name");
+
+const category = categories[categoryName];
+
+if (category) {
+
+  document.querySelector("#category-title").textContent =
+    category.title;
+
+  document.querySelector("#category-description").textContent =
+    category.description;
+
+  document.title = category.title + "｜ひみつのこと";
+
+// 從 Supabase 讀取文章
+(async function() {
+
+  const articleList = document.querySelector("#category-message");
+
+  articleList.textContent = "正在載入文章……";
+
+  const { data: categoryArticles, error } = await supabaseClient
+    .from("articles")
+    .select("id, category, title, display_date, content, tags, sort_order")
+    .eq("category", categoryName)
+    .eq("published", true)
+    .order("sort_order", { ascending: true })
+    .order("display_date", { ascending: false });
+
+  if (error) {
+    console.error("讀取文章失敗：", error);
+    articleList.textContent = "文章載入失敗，請稍後再試。";
+    return;
+  }
+
+  articleList.replaceChildren();
+
+  // 建立文章標籤篩選按鈕
+  const tagFilterArea = document.querySelector("#article-tag-filters");
+
+  const allTags = [
+    ...new Set(
+      categoryArticles.flatMap(article => article.tags || [])
+    )
+  ];
+
+  tagFilterArea.replaceChildren();
+
+  const allButton = document.createElement("button");
+  allButton.textContent = "全部";
+  allButton.classList.add("active");
+  tagFilterArea.appendChild(allButton);
+
+  allTags.forEach(function(tag) {
+    const button = document.createElement("button");
+    button.textContent = tag;
+    tagFilterArea.appendChild(button);
+  });
+    // 顯示符合標籤的文章
+  function displayArticles(selectedTag) {
+    articleList.replaceChildren();
+
+    const filteredArticles = selectedTag === "all"
+      ? categoryArticles
+      : categoryArticles.filter(article =>
+          (article.tags || []).includes(selectedTag)
+        );
+
+    filteredArticles.forEach(function(article) {
+      const card = document.createElement("a");
+      card.className = "article-card";
+      if (["birthday", "gallery", "memories"].includes(categoryName)) {
+        card.classList.add("birthday-article-card");
+      }
+      card.href = "article.html?id=" + encodeURIComponent(article.id);
+
+      // 抓取文章內容中的第一張圖片
+      // 建立文字區塊
+const textArea = document.createElement("div");
+textArea.className = "article-card-text";
+
+// 抓取文章內容中的第一張圖片
+      const tempContent = document.createElement("div");
+      tempContent.innerHTML = article.content || "";
+
+      const firstImage = tempContent.querySelector("img");
+
+      let previewImage = null;
+
+      if (
+        ["birthday", "gallery", "memories"].includes(categoryName) &&
+        firstImage
+      ) {
+        previewImage = document.createElement("img");
+        previewImage.src = firstImage.src;
+        previewImage.alt = article.title;
+        previewImage.className = "article-preview-image";
+      }
+
+      // 日期
+      if (article.display_date) {
+        const date = document.createElement("span");
+        date.className = "article-date";
+        date.textContent = article.display_date;
+        textArea.appendChild(date);
+      }
+
+      // 標題
+      const title = document.createElement("h3");
+      title.textContent = article.title;
+
+      // 閱讀更多
+      const more = document.createElement("span");
+      more.className = "article-more";
+      more.textContent = "閱讀更多 →";
+
+      // 將文字放進文字區塊
+      textArea.append(title, more);
+
+      // 先放文字，再放圖片
+      card.appendChild(textArea);
+
+      if (previewImage) {
+        card.appendChild(previewImage);
+      }
+      articleList.appendChild(card);
+    });
+  }
+
+  // 「全部」按鈕
+  allButton.addEventListener("click", function() {
+    tagFilterArea.querySelectorAll("button").forEach(button => {
+      button.classList.remove("active");
+    });
+
+    allButton.classList.add("active");
+    displayArticles("all");
+  });
+
+  // 各標籤按鈕
+  tagFilterArea.querySelectorAll("button:not(.active)").forEach(button => {
+    button.addEventListener("click", function() {
+      tagFilterArea.querySelectorAll("button").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      displayArticles(button.textContent);
+    });
+  });
+
+  if (categoryArticles.length === 0) {
+    articleList.textContent =
+      "這個空間還沒有東西，在這裡偷偷地滾來滾去。";
+    return;
+  }
+
+    displayArticles("all");
+
+})();
+
+} else {
+
+  document.querySelector("#category-title").textContent =
+    "找不到這個分類";
+
+  document.querySelector("#category-description").textContent =
+    "請回到首頁重新選擇。";
+
+  document.querySelector("#category-message").textContent =
+    "目前沒有這個分類。";
+
+}

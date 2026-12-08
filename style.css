@@ -1,0 +1,619 @@
+
+/* ひみつのこと */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f4f0e9;
+  color: #554b48;
+  font-family: "Noto Serif TC", serif;
+}
+
+h1 {
+  font-family: "Shippori Mincho", serif;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  margin: 25px 0 12px;
+}
+
+header {
+  text-align: center;
+  padding: 90px 20px 65px;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a18e80;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+  letter-spacing: 5px;
+  margin: 25px 0 12px;
+}
+
+.description {
+  font-size: 13px;
+  color: #99877b;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 720px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  background: #faf8f4a5;
+  padding: 45px 30px;
+  text-align: center;
+  line-height: 2;
+}
+
+.welcome h2 {
+  font-size: 19px;
+  font-weight: normal;
+}
+
+.welcome p {
+  font-size: 14px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.menu a {
+  text-align: center;
+  text-decoration: none;
+  color: #79695f;
+  background: #faf8f4a5;
+  padding: 25px 10px;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.menu a:hover {
+  background: #ded9d49b;
+}
+
+footer {
+  text-align: center;
+  padding: 0px 10px;
+  font-size: 12px;
+  color: #aa9788;
+}
+
+@media (max-width: 480px) {
+  header {
+    padding-top: 65px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}
+
+/* Appearance Settings */
+
+.appearance {
+  margin-top: 60px;
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 1px solid #e5ddd3;
+}
+
+.appearance h2 {
+  font-size: 18px;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+.appearance p {
+  font-size: 12px;
+  color: #a18e80;
+}
+
+.color-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.color-btn {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #d5c9bc;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.color-btn:hover {
+  transform: scale(1.15);
+}
+
+.upload-btn,
+#reset-background {
+  display: inline-block;
+  margin: 8px;
+  padding: 12px 18px;
+  border: 1px solid #d5c9bc;
+  background: #faf8f4;
+  color: #79695f;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#reset-background:hover,
+.upload-btn:hover {
+  background: #e8dfd4;
+}
+
+/* Category Page */
+
+.category-content {
+  background: #faf8f4;
+  padding: 40px 30px;
+  margin-top: 25px;
+  min-height: 180px;
+  text-align: center;
+}
+
+.category-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a18e80;
+  margin-bottom: 30px;
+}
+
+#category-message {
+  font-size: 14px;
+  line-height: 2;
+  color: #79695f;
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin: 40px auto;
+  color: #927c6e;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.back-home:hover {
+  opacity: 0.6;
+}
+
+/* Article List */
+
+.article-card {
+  display: block;
+  text-decoration: none;
+  color: #79695f;
+  background: #f4f0e9;
+  padding: 25px;
+  margin-bottom: 15px;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.article-card:hover {
+  background: #e8dfd4;
+}
+
+.article-card h3 {
+  font-size: 17px;
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.article-date {
+  color: #a18e80;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.article-more {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a18e80;
+}
+
+
+/* Article Reading Page */
+
+.article-page {
+  background: #faf8f4;
+  padding: 45px 35px;
+  margin-top: 25px;
+}
+
+.article-page h2 {
+  font-size: 23px;
+  font-weight: normal;
+  margin: 25px 0 35px;
+}
+
+#article-content {
+  font-size: 14px;
+  line-height: 2.4;
+  color: #79695f;
+}
+
+#article-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 15px auto;
+}
+
+#article-content p {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+  .article-page {
+    padding: 30px 22px;
+  }
+}
+
+/* Admin Page */
+
+.admin-form {
+  background: #e8dfd4;
+  padding: 35px;
+  margin-top: 30px;
+}
+
+.admin-form h2 {
+  font-size: 20px;
+  font-weight: normal;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.admin-form label {
+  display: block;
+  font-size: 13px;
+  margin: 22px 0 10px;
+  color: #79695f;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5c9bc;
+  background: #faf8f4;
+  color: #554b48;
+  font-family: inherit;
+  font-size: 14px;
+  border-radius: 0;
+}
+
+.admin-form textarea {
+  resize: vertical;
+  line-height: 2;
+}
+
+.save-button {
+  display: block;
+  width: 100%;
+  margin-top: 30px;
+  padding: 15px;
+  border: none;
+  background: #a18e80;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.save-button:hover {
+  background: #79695f;
+}
+
+#save-message {
+  text-align: center;
+  color: #79695f;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  .admin-form {
+    padding: 25px 18px;
+  }
+}
+
+
+/* 兩人紀念日區域 */
+.anniversary {
+  max-width: 680px;
+  margin: 15px auto;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.anniversary h2 {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  margin-bottom: 35px;
+}
+
+.anniversary-people {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.anniversary-person {
+  flex: 1;
+  min-width: 0;
+}
+
+.anniversary-person img {
+  width: 120px;
+  height: 120px;
+  max-width: 100%;
+  border-radius: 5%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.anniversary-person p {
+  margin-top: 12px;
+  font-family: "Shippori Mincho", serif;
+  letter-spacing: 0.15em;
+}
+
+.anniversary-counter {
+  flex: 1.2;
+}
+
+.anniversary-counter p {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.anniversary-counter strong {
+  display: block;
+  font-family: "Shippori Mincho", serif;
+  font-size: 2.8rem;
+  font-weight: 500;
+  margin: 8px 0;
+}
+
+/* 手機版 */
+@media (max-width: 480px) {
+  .anniversary {
+    padding: 25px 10px;
+    margin: 40px auto;
+  }
+
+  .anniversary-person img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .anniversary-counter strong {
+    font-size: 2rem;
+  }
+}
+
+.setting-item-content {
+  text-align: left;
+}
+
+/* 設定項目之間的分隔線 */
+.setting-item {
+  padding: 25px 0;
+  border-bottom: 1px solid rgba(120, 100, 90, 0.25);
+}
+
+.setting-item:first-child {
+  padding-top: 10px;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+/* 設定頁角色圖片大小 */
+.setting-image-wrapper img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  object-fit: contain;
+}
+/* TipTap 圖片縮放控制點 */
+[data-resize-handle] {
+  background: #e89a83;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+[data-resize-handle="bottom"] {
+  cursor: ns-resize;
+}
+
+[data-resize-handle="top"] {
+  cursor: ns-resize;
+}
+
+[data-resize-handle="left"] {
+  cursor: ew-resize;
+}
+
+[data-resize-handle="right"] {
+  cursor: ew-resize;
+}
+/* 背景圖片透明度 */
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--site-background-image);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 網站內容放在背景圖片上方 */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 超連結顏色 */
+a {
+  color: #a18e80;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #d49b87;
+}
+
+/* 生日文章卡片：左側文字、右側圖片 */
+.birthday-article-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* 生日文章預覽圖片 */
+.birthday-article-card .article-preview-image {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* 手機版：生日與回憶文章預覽圖 */
+@media (max-width: 600px) {
+  .birthday-article-card .article-preview-image {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+/* 進站警語視窗 */
+.warning-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+/* 警語內容框 */
+.warning-box {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 30px;
+  background: #fffaf5;
+  color: #5b514b;
+  text-align: center;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* 標題 */
+.warning-box h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+}
+
+/* 警語文字 */
+.warning-box p {
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+/* 確認按鈕 */
+.warning-box button {
+  margin-top: 15px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #b98268;
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* 夢向印象曲播放器 */
+.music-player {
+  max-width: 520px;
+  margin: 40px auto 25px;
+  padding: 22px 25px;
+  background: rgba(255, 250, 245, 0.85);
+  border: 1px solid rgba(160, 130, 110, 0.25);
+  border-radius: 12px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 播放器小標題 */
+.music-player-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #a17c68;
+}
+
+/* 音樂名稱 */
+.music-player-title {
+  margin: 10px 0 18px;
+  font-size: 1rem;
+  color: #62544c;
+  letter-spacing: 0.05em;
+}
+
+/* 音訊控制列 */
+.music-player audio {
+  width: 100%;
+  height: 40px;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+  .music-player {
+    margin: 30px 15px 20px;
+    padding: 18px;
+  }
+}

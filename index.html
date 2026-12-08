@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ひみつのこと</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <p class="subtitle">MITSUKI AND KOTONE'S HOME</p>
+    <h1>ひみつのこと</h1>
+    <p class="description">
+      Our memories.
+    </p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>月音幽情</h2>
+      <p>
+        三月晴光，琴音悠揚。
+        那些屬於我們的故事。
+      </p>
+    </section>
+
+    
+<section class="menu">
+
+  <a href="settings.html">夢向設定</a>
+
+  <a href="category.html?name=story">主要劇情</a>
+
+  <a href="category.html?name=writing">文字創作</a>
+
+  <a href="category.html?name=gallery">記憶迴廊</a>
+
+  <a href="category.html?name=birthday">三月的生日慶祝</a>
+
+  <a href="category.html?name=memories">值得紀念的日子</a>
+</section>
+
+<section class="anniversary">
+
+  <div class="anniversary-people">
+    <div class="anniversary-person">
+      <img id="avatar-left-display" src="" alt="三月">
+      <p>和泉三月</p>
+    </div>
+
+    <div class="anniversary-counter">
+      <p id="day-label">一起走過的</p>
+      <strong id="day-count">—</strong>
+      <p>個日子</p>
+    </div>
+
+    <div class="anniversary-person">
+      <img id="avatar-right-display" src="" alt="琴音">
+      <p>和泉琴音</p>
+    </div>
+  </div>
+  
+
+</section>
+
+
+    <footer>
+      <p>♡ Since 2018.08.16 ♡</p>
+
+
+    </footer>
+  </main>
+
+    <!-- 夢向印象曲播放器 -->
+  <footer class="music-player">
+    <div class="music-player-info">
+      <span class="music-player-label">夢向印象曲</span>
+      <p class="music-player-title">日差しと共に流れる、二人だけの音色</p>
+    </div>
+
+    <audio id="site-audio" controls preload="none">
+      <source src="https://juebvthdjasmwlyrezha.supabase.co/storage/v1/object/public/site-audio/theme-song.mp3" type="audio/mpeg">
+      您的瀏覽器不支援音訊播放。
+    </audio>
+  </footer>
+
+  <!-- 進站警語視窗 -->
+<div id="warning-modal" class="warning-modal">
+  <div class="warning-box">
+    <h2>注意事項</h2>
+
+    <p>
+      本網站為IDOLiSH7非官方夢向網站，<br>
+      與原作及相關官方內容無關。
+    </p>
+
+    <p>
+      網站內容包含個人夢向設定及創作，<br>
+      請確認自己能接受相關內容後再進入本網站。
+    </p>
+
+    <button id="warning-confirm">
+      我已閱讀並了解
+    </button>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

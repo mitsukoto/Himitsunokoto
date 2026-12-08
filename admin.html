@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>管理室｜ひみつのこと</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+
+
+<body>
+
+  <header>
+    <p class="subtitle">MOON TONE · ADMIN</p>
+    <h1>管理室</h1>
+    <p class="description">Manage your memories.</p>
+  </header>
+
+  <main>
+<section id="login-section">
+  <h2>管理者登入</h2>
+
+  <form id="login-form">
+    <label for="login-email">Email</label>
+    <input
+      type="email"
+      id="login-email"
+      required
+      placeholder="輸入管理者 Email"
+    >
+
+    <label for="login-password">Password</label>
+    <input
+      type="password"
+      id="login-password"
+      required
+      placeholder="輸入密碼"
+    >
+
+    <button type="submit">登入</button>
+  </form>
+
+  <p id="login-message"></p>
+</section>
+    <section class="admin-form">
+        <button id="logout-button" type="button">
+  登出
+</button>
+
+      <h2>新增文章</h2>
+
+      <form id="article-form">
+
+        <label for="article-title">文章標題</label>
+        <input
+          type="text"
+          id="article-title"
+          placeholder="輸入文章標題"
+          required
+        >
+
+        <label for="article-category">文章分類</label>
+        <select id="article-category" required>
+          <option value="">請選擇分類</option>
+          <option value="dream">夢向設定</option>
+          <option value="story">主要劇情</option>
+          <option value="writing">文字創作</option>
+          <option value="gallery">記憶迴廊</option>
+          <option value="birthday">三月的生日慶祝</option>
+          <option value="memories">值得紀念的日子</option>
+        </select>
+
+        <label for="article-date">日期</label>
+        <input
+          type="date"
+          id="article-date"
+        >
+        <label for="article-sort-order">顯示順序</label>
+        <input
+          type="number"
+          id="article-sort-order"
+          value="0"
+          min="0"
+          placeholder="數字越小越前面"
+        >
+        <label for="article-tags">文章標籤（以逗號分隔）</label>
+        <input
+          type="text"
+          id="article-tags"
+          placeholder="例如：PARO, 日常, 戀愛"
+        >
+
+        <label for="article-content">文章內容</label>
+        <div id="article-rich-editor"></div>
+        <div class="rich-editor-toolbar">
+        <button type="button" id="insert-article-image">
+          ＋ 插入圖片
+        </button>
+
+        <input
+          type="file"
+          id="rich-editor-image-input"
+          accept="image/*"
+          hidden
+        >
+      </div>
+        <textarea
+          id="article-content"
+          rows="10"
+          placeholder="在這裡寫下想保存的回憶……"
+          required
+        ></textarea>
+        <div class="editor-toolbar">
+          <button type="button" data-format="bold"><b>B</b></button>
+          <button type="button" data-format="italic"><i>I</i></button>
+          <button type="button" data-format="h2">標題</button>
+          <button type="button" data-format="link">連結</button>
+        </div>
+       <label for="article-images">文章圖片（可多選）</label>
+        <input
+          type="file"
+          id="article-images"
+          accept="image/*"
+          multiple
+        >
+        <div id="existing-article-images">
+          <p>目前沒有載入文章圖片。</p>
+        </div>
+
+        <button type="submit" class="save-button">
+          ＋ 新增文章
+        </button>
+
+        <hr>
+
+        <h2>兩人紀念日設定</h2>
+
+        <label for="avatar-left">左側頭像（三月）</label>
+        <input
+          type="file"
+          id="avatar-left"
+          accept="image/*"
+        >
+
+        <label for="avatar-right">右側頭像（琴音）</label>
+        <input
+          type="file"
+          id="avatar-right"
+          accept="image/*"
+        >
+
+        <button type="button" id="save-avatars">
+          儲存頭像設定
+        </button>
+
+        <p id="avatar-message"></p>
+
+        <hr>
+
+        <h2>紀念日計算設定</h2>
+
+        <label for="anniversary-mode">計算方式</label>
+        <select id="anniversary-mode">
+          <option value="today">從某一天到今天</option>
+          <option value="between">兩個日期之間</option>
+        </select>
+
+        <label for="anniversary-start-date">開始日期</label>
+        <input type="date" id="anniversary-start-date">
+
+        <div id="anniversary-end-date-area">
+          <label for="anniversary-end-date">結束日期</label>
+          <input type="date" id="anniversary-end-date">
+        </div>
+
+        <button type="button" id="save-anniversary">
+          儲存紀念日設定
+        </button>
+
+        <p id="anniversary-message"></p>
+
+        
+
+      </form>
+
+      <p id="save-message"></p>
+<hr>
+
+<section class="article-manager">
+
+  <h2>文章管理</h2>
+
+  <p>已收藏的文章</p>
+
+  <div id="admin-article-list">
+    <p>正在載入文章……</p>
+  </div>
+
+</section>
+
+
+<hr>
+
+<section class="setting-manager">
+
+  <h2>設定管理</h2>
+  <p>管理人物設定、關係設定與各種 PARO 資料。</p>
+
+  <h3>設定分類</h3>
+
+  <form id="setting-category-form">
+
+    <label for="setting-category-title">分類名稱</label>
+    <input
+      type="text"
+      id="setting-category-title"
+      placeholder="例如：人物設定、騎士 PARO"
+      required
+    >
+
+    <button type="submit" id="save-setting-category">
+      ＋ 新增分類
+    </button>
+
+  </form>
+
+  <p id="setting-category-message"></p>
+
+  <div id="admin-setting-category-list">
+    <p>正在載入設定分類……</p>
+  </div>
+
+  <hr>
+
+  <h3>設定項目</h3>
+
+  <form id="setting-item-form">
+
+    <label for="setting-item-category">所屬分類</label>
+    <select id="setting-item-category" required>
+      <option value="">請選擇分類</option>
+    </select>
+
+    <label for="setting-item-title">項目標題</label>
+    <input
+      type="text"
+      id="setting-item-title"
+      placeholder="例如：角色基本資料"
+      required
+    >
+
+    <label for="setting-item-content">文字內容</label>
+    <textarea
+      id="setting-item-content"
+      rows="8"
+      placeholder="在這裡輸入設定內容……"
+    ></textarea>
+
+    <label for="setting-item-images">設定圖片（可多選）</label>
+    <input
+      type="file"
+      id="setting-item-images"
+      accept="image/*"
+      multiple
+    >
+
+    <label for="setting-item-sort">顯示順序</label>
+    <input
+      type="number"
+      id="setting-item-sort"
+      value="0"
+    >
+
+    <label>
+      <input
+        type="checkbox"
+        id="setting-item-published"
+        checked
+      >
+      公開顯示
+    </label>
+
+    <button type="submit" id="save-setting-item">
+      ＋ 新增設定項目
+    </button>
+
+  </form>
+
+  <p id="setting-item-message"></p>
+
+  <div id="admin-setting-item-list">
+    <p>請先選擇設定分類。</p>
+  </div>
+
+</section>
+
+
+    </section>
+
+    <a class="back-home" href="index.html">
+      ← Back to Home
+    </a>
+
+  </main>
+
+  <script src="articles.js"></script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+ <script src="admin.js"></script>
+ <script type="module" src="/src/article-editor.js"></script>
+</body>
+</html>
