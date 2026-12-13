@@ -105,11 +105,11 @@ async function loadAnniversary() {
   const leftAvatar = document.querySelector("#avatar-left-display");
   const rightAvatar = document.querySelector("#avatar-right-display");
 
-  if (data.avatar_left_url) {
+  if (leftAvatar && data.avatar_left_url) {
     leftAvatar.src = data.avatar_left_url;
   }
 
-  if (data.avatar_right_url) {
+  if (rightAvatar && data.avatar_right_url) {
     rightAvatar.src = data.avatar_right_url;
   }
 
