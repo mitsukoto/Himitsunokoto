@@ -32,7 +32,8 @@ export default defineConfig({
         article: "article.html",
         admin: "admin.html",
         settings: "settings.html",
-        settingCategory: "setting-category.html"
+        settingCategory: "setting-category.html",
+        specialThanks: "special-thanks.html"
       }
     }
   }
