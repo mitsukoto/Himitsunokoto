@@ -130,19 +130,7 @@ function getSavedArticles() {
 form.addEventListener("submit", async function(event) {
 
   event.preventDefault();
-  // 檢查是否有選擇圖片
-const imageFiles = Array.from(imageInput.files);
-let uploadedImageUrls = [];
-
-// 如果有選擇圖片，就上傳所有圖片
-if (imageFiles.length > 0) {
-  try {
-    uploadedImageUrls = await uploadMultipleImages(imageFiles);
-  } catch (error) {
-    message.textContent = "圖片上傳失敗，請稍後再試。";
-    return;
-  }
-}
+ 
 
   const articleData = {
     category: categoryInput.value,
@@ -150,8 +138,9 @@ if (imageFiles.length > 0) {
     display_date: dateInput.value
   ? dateInput.value.replaceAll("-", ".")
   : "",
+    show_elapsed_days: document.querySelector("#article-show-elapsed-days").checked,
     sort_order: Number(sortOrderInput.value) || 0,
-    content: contentInput.value.trim(),
+    content: window.articleEditor.getHTML(),
     tags: tagsInput.value
       .split(",")
       .map(tag => tag.trim())
@@ -297,24 +286,7 @@ if (imageFiles.length > 0) {
     if (!error) {
       editingArticleId = result.data.id;
   }
-  // 將多張圖片資料存入 article_images
-if (!error && uploadedImageUrls.length > 0) {
-  const imageRecords = uploadedImageUrls.map((url, index) => ({
-    article_id: editingArticleId,
-    image_url: url,
-    sort_order: index
-  }));
-
-  const { error: imageSaveError } = await supabaseClient
-    .from("article_images")
-    .insert(imageRecords);
-
-  if (imageSaveError) {
-    console.error("儲存文章圖片資料失敗：", imageSaveError);
-    message.textContent = "文章已新增，但圖片資料儲存失敗。";
-    return;
-  }
-}
+  
 
     error = result.error;
 
@@ -391,7 +363,7 @@ async function checkLoginStatus() {
   }
 }
 
-checkLoginStatus();
+
 // 管理者登出
 const logoutButton = document.querySelector("#logout-button");
 
@@ -416,7 +388,7 @@ async function loadAdminArticles() {
 
   const { data: articles, error } = await supabaseClient
     .from("articles")
-    .select("id, category, title, display_date, content, published, cover_url, tags, sort_order")
+    .select("id, category, title, display_date, content, published, cover_url, tags, sort_order, show_elapsed_days")
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
 
@@ -507,14 +479,20 @@ function getCategoryList(categoryName) {
     dateInput.value = article.display_date
   ? article.display_date.replaceAll(".", "-")
   : "";
+  document.querySelector("#article-show-elapsed-days").checked =
+  article.show_elapsed_days || false;
     sortOrderInput.value = article.sort_order ?? 0;
     tagsInput.value = (article.tags || []).join(", ");
-    contentInput.value = article.content || "";
 
 if (window.articleEditor) {
   window.articleEditor.commands.setContent(
     window.marked.parse(article.content || "")
   );
+}
+
+if (!existingImagesContainer) {
+  message.textContent = "目前沒有附加圖片管理區。";
+  return;
 }
 // 載入這篇文章原本的附加圖片
 existingImagesContainer.replaceChildren();
@@ -720,41 +698,6 @@ if (existingImagesError) {
   });
 
 }
-// 文章文字編輯工具列
-const editorToolbar = document.querySelector(".editor-toolbar");
-
-editorToolbar.addEventListener("click", function(event) {
-  const button = event.target.closest("button[data-format]");
-
-  if (!button) return;
-
-  const format = button.dataset.format;
-  const start = contentInput.selectionStart;
-  const end = contentInput.selectionEnd;
-  const selectedText = contentInput.value.substring(start, end);
-
-  if (!selectedText) {
-    alert("請先選取想要設定格式的文字！");
-    return;
-  }
-
-  let replacement = selectedText;
-
-  if (format === "bold") {
-    replacement = `**${selectedText}**`;
-  } else if (format === "italic") {
-    replacement = `*${selectedText}*`;
-  } else if (format === "h2") {
-    replacement = `## ${selectedText}`;
-  } else if (format === "link") {
-    const url = prompt("請輸入網址：");
-    if (!url) return;
-    replacement = `[${selectedText}](${url})`;
-  }
-
-  contentInput.setRangeText(replacement, start, end, "select");
-  contentInput.focus();
-});
 
 
 saveAvatarsButton.addEventListener("click", async function() {
@@ -1466,3 +1409,5 @@ settingItemForm.addEventListener("submit", async function(event) {
       "儲存失敗，請查看 Console。";
   }
 });
+
+checkLoginStatus();

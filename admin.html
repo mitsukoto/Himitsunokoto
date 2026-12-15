@@ -84,6 +84,15 @@
           type="date"
           id="article-date"
         >
+
+        <label>
+          <input
+            type="checkbox"
+            id="article-show-elapsed-days"
+          >
+          顯示距離這一天經過的天數
+        </label>
+        
         <label for="article-sort-order">顯示順序</label>
         <input
           type="number"
@@ -113,28 +122,7 @@
           hidden
         >
       </div>
-        <textarea
-          id="article-content"
-          rows="10"
-          placeholder="在這裡寫下想保存的回憶……"
-          required
-        ></textarea>
-        <div class="editor-toolbar">
-          <button type="button" data-format="bold"><b>B</b></button>
-          <button type="button" data-format="italic"><i>I</i></button>
-          <button type="button" data-format="h2">標題</button>
-          <button type="button" data-format="link">連結</button>
-        </div>
-       <label for="article-images">文章圖片（可多選）</label>
-        <input
-          type="file"
-          id="article-images"
-          accept="image/*"
-          multiple
-        >
-        <div id="existing-article-images">
-          <p>目前沒有載入文章圖片。</p>
-        </div>
+       
 
         <button type="submit" class="save-button">
           ＋ 新增文章

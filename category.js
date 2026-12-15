@@ -36,6 +36,41 @@ const categoryName = params.get("name");
 
 const category = categories[categoryName];
 
+// 計算距離指定日期經過的天數（台灣時間）
+function getElapsedDays(dateString) {
+  if (!dateString) return null;
+
+  const [year, month, day] = dateString
+    .split(".")
+    .map(Number);
+
+  const eventDate = Date.UTC(year, month - 1, day);
+
+  const now = new Date();
+  const todayString = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Taipei",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(now);
+
+  const [todayYear, todayMonth, todayDay] = todayString
+    .split("-")
+    .map(Number);
+
+  const todayDate = Date.UTC(
+    todayYear,
+    todayMonth - 1,
+    todayDay
+  );
+
+  if (eventDate > todayDate) return null;
+
+  return Math.floor(
+    (todayDate - eventDate) / 86400000
+  ) + 1;
+}
+
 if (category) {
 
   document.querySelector("#category-title").textContent =
@@ -55,7 +90,7 @@ if (category) {
 
   const { data: categoryArticles, error } = await supabaseClient
     .from("articles")
-    .select("id, category, title, display_date, content, tags, sort_order")
+    .select("id, category, title, display_date, content, tags, sort_order, show_elapsed_days")
     .eq("category", categoryName)
     .eq("published", true)
     .order("sort_order", { ascending: true })
@@ -131,11 +166,20 @@ textArea.className = "article-card-text";
         previewImage.className = "article-preview-image";
       }
 
-      // 日期
+      // 日期與事件經過天數
       if (article.display_date) {
         const date = document.createElement("span");
         date.className = "article-date";
         date.textContent = article.display_date;
+
+        if (article.show_elapsed_days) {
+          const elapsedDays = getElapsedDays(article.display_date);
+
+          if (elapsedDays !== null) {
+            date.textContent += `｜第 ${elapsedDays} 天`;
+          }
+        }
+
         textArea.appendChild(date);
       }
 
