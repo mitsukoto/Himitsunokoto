@@ -95,7 +95,7 @@ if (category) {
 
   const { data: categoryArticles, error } = await supabaseClient
     .from("articles")
-    .select("id, category, title, display_date, content, tags, sort_order, show_elapsed_days")
+    .select("id, category, title, display_date, content, tags, sort_order, show_elapsed_days, series_name, series_type, series_order")
     .eq("category", categoryName)
     .eq("published", true)
     .order("sort_order", { ascending: true })
@@ -196,9 +196,41 @@ if (category) {
           (article.tags || []).includes(selectedTag)
         );
 
-    // 計算目前頁面要顯示的文章
+    // 先整理要顯示的項目
+    let displayItems = filteredArticles;
+
+    if (categoryName === "writing") {
+      const seriesMap = new Map();
+      displayItems = [];
+
+      filteredArticles.forEach(article => {
+        if (!article.series_name) {
+          displayItems.push({
+            type: "article",
+            article
+          });
+          return;
+        }
+
+        if (!seriesMap.has(article.series_name)) {
+          const seriesItem = {
+            type: "series",
+            name: article.series_name,
+            seriesType: article.series_type,
+            articles: []
+          };
+
+          seriesMap.set(article.series_name, seriesItem);
+          displayItems.push(seriesItem);
+        }
+
+        seriesMap.get(article.series_name).articles.push(article);
+      });
+    }
+
+    // 計算分頁（系列整體只算一個項目）
     const totalPages = Math.ceil(
-      filteredArticles.length / articlesPerPage
+      displayItems.length / articlesPerPage
     );
 
     if (currentPage > totalPages) {
@@ -207,14 +239,46 @@ if (category) {
 
     const startIndex = (currentPage - 1) * articlesPerPage;
 
-    const paginatedArticles = filteredArticles.slice(
+    const paginatedArticles = displayItems.slice(
       startIndex,
       startIndex + articlesPerPage
     );
+
     renderPagination(totalPages);
 
-    paginatedArticles.forEach(function(article) {
+    paginatedArticles.forEach(function(item) {
+
+  // 系列卡片
+    if (item.type === "series") {
       const card = document.createElement("a");
+      card.className = "article-card series-card";
+      card.href = "series.html?name=" + encodeURIComponent(item.name);
+
+      const textArea = document.createElement("div");
+      textArea.className = "article-card-text";
+
+      const typeLabel = document.createElement("span");
+      typeLabel.className = "series-type";
+      typeLabel.textContent =
+       item.seriesType === "main" ? "主線" : "支線";
+
+      const title = document.createElement("h3");
+      title.textContent = item.name;
+
+      const count = document.createElement("span");
+      count.className = "article-more";
+      count.textContent = `收錄 ${item.articles.length} 篇 →`;
+
+      textArea.append(typeLabel, title, count);
+      card.appendChild(textArea);
+      articleList.appendChild(card);
+
+      return;
+    }
+
+    // 一般單篇文章
+    const article = item.article;
+    const card = document.createElement("a");
       card.className = "article-card";
       if (["birthday", "gallery", "memories"].includes(categoryName)) {
         card.classList.add("birthday-article-card");

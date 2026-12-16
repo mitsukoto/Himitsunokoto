@@ -18,7 +18,7 @@ const articleId = params.get("id");
 
   const { data: article, error } = await supabaseClient
     .from("articles")
-    .select("id, category, title, display_date, content")
+    .select("id, category, title, display_date, content, series_name, series_type, series_order")
     .eq("id", articleId)
     .eq("published", true)
     .maybeSingle();
@@ -65,6 +65,66 @@ if (galleryArea) {
       imageElement.alt = image.caption || "文章照片";
       galleryArea.appendChild(imageElement);
     });
+  }
+}
+
+// 系列閱讀導覽
+const seriesNavigation = document.querySelector("#series-navigation");
+
+if (article.series_name && seriesNavigation) {
+
+  seriesNavigation.style.display = "block";
+
+  // 返回系列目錄
+  document.querySelector("#back-series").href =
+    "series.html?name=" + encodeURIComponent(article.series_name);
+
+  // 讀取同系列已公開文章
+  const { data: seriesArticles, error: seriesError } = await supabaseClient
+    .from("articles")
+    .select("id, title, series_order, created_at")
+    .eq("category", article.category)
+    .eq("series_name", article.series_name)
+    .eq("published", true)
+    .order("series_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (seriesError) {
+    console.error("讀取系列文章失敗：", seriesError);
+  } else if (seriesArticles) {
+
+    const currentIndex = seriesArticles.findIndex(
+      item => item.id === article.id
+    );
+
+    const previousLink = document.querySelector("#previous-article");
+    const nextLink = document.querySelector("#next-article");
+
+    // 上一篇
+    if (currentIndex > 0) {
+      previousLink.href =
+        "article.html?id=" + encodeURIComponent(
+          seriesArticles[currentIndex - 1].id
+        );
+
+      previousLink.textContent =
+        "← 上一篇：" + seriesArticles[currentIndex - 1].title;
+
+      previousLink.style.display = "inline-block";
+    }
+
+    // 下一篇
+    if (currentIndex < seriesArticles.length - 1 && currentIndex !== -1) {
+      nextLink.href =
+        "article.html?id=" + encodeURIComponent(
+          seriesArticles[currentIndex + 1].id
+        );
+
+      nextLink.textContent =
+        "下一篇：" + seriesArticles[currentIndex + 1].title + " →";
+
+      nextLink.style.display = "inline-block";
+    }
   }
 }
 

@@ -133,19 +133,25 @@ form.addEventListener("submit", async function(event) {
  
 
   const articleData = {
-    category: categoryInput.value,
-    title: titleInput.value.trim(),
-    display_date: dateInput.value
-  ? dateInput.value.replaceAll("-", ".")
-  : "",
-    show_elapsed_days: document.querySelector("#article-show-elapsed-days").checked,
-    sort_order: Number(sortOrderInput.value) || 0,
-    content: window.articleEditor.getHTML(),
-    tags: tagsInput.value
-      .split(",")
-      .map(tag => tag.trim())
-      .filter(tag => tag !== "")
-  };
+  category: categoryInput.value,
+  title: titleInput.value.trim(),
+  display_date: dateInput.value
+    ? dateInput.value.replaceAll("-", ".")
+    : "",
+  show_elapsed_days: document.querySelector("#article-show-elapsed-days").checked,
+  sort_order: Number(sortOrderInput.value) || 0,
+
+  // 系列設定
+  series_name: document.querySelector("#article-series-name").value.trim() || null,
+  series_type: document.querySelector("#article-series-type").value || null,
+  series_order: Number(document.querySelector("#article-series-order").value) || null,
+
+  content: window.articleEditor.getHTML(),
+  tags: tagsInput.value
+    .split(",")
+    .map(tag => tag.trim())
+    .filter(tag => tag !== "")
+};
 
 
   let error = null;
@@ -388,7 +394,7 @@ async function loadAdminArticles() {
 
   const { data: articles, error } = await supabaseClient
     .from("articles")
-    .select("id, category, title, display_date, content, published, cover_url, tags, sort_order, show_elapsed_days")
+    .select("id, category, title, display_date, content, published, cover_url, tags, sort_order, show_elapsed_days, series_name, series_type, series_order")
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
 
@@ -481,6 +487,15 @@ function getCategoryList(categoryName) {
   : "";
   document.querySelector("#article-show-elapsed-days").checked =
   article.show_elapsed_days || false;
+  // 還原系列設定
+  document.querySelector("#article-series-name").value =
+    article.series_name || "";
+
+  document.querySelector("#article-series-type").value =
+    article.series_type || "";
+
+  document.querySelector("#article-series-order").value =
+    article.series_order ?? "";
     sortOrderInput.value = article.sort_order ?? 0;
     tagsInput.value = (article.tags || []).join(", ");
 

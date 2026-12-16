@@ -14,7 +14,8 @@ export default defineConfig({
           "article.js",
           "admin.js",
           "settings.js",
-          "setting-category.js"
+          "setting-category.js",
+          "series.js"
         ];
 
         for (const file of files) {
@@ -33,7 +34,8 @@ export default defineConfig({
         admin: "admin.html",
         settings: "settings.html",
         settingCategory: "setting-category.html",
-        specialThanks: "special-thanks.html"
+        specialThanks: "special-thanks.html",
+        series: "series.html"
       }
     }
   }

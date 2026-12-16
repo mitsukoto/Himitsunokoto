@@ -652,3 +652,12 @@ a:hover {
 .article-pagination button:not(:disabled):hover {
   background: #eee8e1;
 }
+
+.series-page-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin: 30px 0;
+  text-align: center;
+}
