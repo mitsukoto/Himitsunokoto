@@ -36,6 +36,11 @@ const categoryName = params.get("name");
 
 const category = categories[categoryName];
 
+// 文章分頁設定
+const articlesPerPage = 10;
+let currentPage = 1;
+let currentSelectedTag = "all";
+
 // 計算距離指定日期經過的天數（台灣時間）
 function getElapsedDays(dateString) {
   if (!dateString) return null;
@@ -125,9 +130,65 @@ if (category) {
     button.textContent = tag;
     tagFilterArea.appendChild(button);
   });
+
+  // 建立文章分頁按鈕
+  function renderPagination(totalPages) {
+    const pagination = document.querySelector("#article-pagination");
+    pagination.replaceChildren();
+
+    if (totalPages <= 1) return;
+
+    // 上一頁
+    const prevButton = document.createElement("button");
+    prevButton.textContent = "上一頁";
+    prevButton.disabled = currentPage === 1;
+
+    prevButton.addEventListener("click", function() {
+      currentPage--;
+      displayArticles(currentSelectedTag);
+    });
+
+    pagination.appendChild(prevButton);
+
+    // 頁碼
+    for (let page = 1; page <= totalPages; page++) {
+      const pageButton = document.createElement("button");
+      pageButton.textContent = page;
+
+      if (page === currentPage) {
+        pageButton.classList.add("active");
+      }
+
+      pageButton.addEventListener("click", function() {
+        currentPage = page;
+        displayArticles(currentSelectedTag);
+      });
+
+      pagination.appendChild(pageButton);
+    }
+
+    // 下一頁
+    const nextButton = document.createElement("button");
+    nextButton.textContent = "下一頁";
+    nextButton.disabled = currentPage === totalPages;
+
+    nextButton.addEventListener("click", function() {
+      currentPage++;
+      displayArticles(currentSelectedTag);
+    });
+
+    pagination.appendChild(nextButton);
+}
+
     // 顯示符合標籤的文章
   function displayArticles(selectedTag) {
-    articleList.replaceChildren();
+  if (selectedTag !== currentSelectedTag) {
+    currentPage = 1;
+  }
+
+  currentSelectedTag = selectedTag;
+
+  articleList.replaceChildren();
 
     const filteredArticles = selectedTag === "all"
       ? categoryArticles
@@ -135,7 +196,24 @@ if (category) {
           (article.tags || []).includes(selectedTag)
         );
 
-    filteredArticles.forEach(function(article) {
+    // 計算目前頁面要顯示的文章
+    const totalPages = Math.ceil(
+      filteredArticles.length / articlesPerPage
+    );
+
+    if (currentPage > totalPages) {
+      currentPage = Math.max(1, totalPages);
+    }
+
+    const startIndex = (currentPage - 1) * articlesPerPage;
+
+    const paginatedArticles = filteredArticles.slice(
+      startIndex,
+      startIndex + articlesPerPage
+    );
+    renderPagination(totalPages);
+
+    paginatedArticles.forEach(function(article) {
       const card = document.createElement("a");
       card.className = "article-card";
       if (["birthday", "gallery", "memories"].includes(categoryName)) {

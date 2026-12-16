@@ -159,14 +159,20 @@ async function loadAnniversary() {
   )+1;
 
   // 只顯示天數，不顯示日期說明
-  document.querySelector("#day-count").textContent =
-    days.toLocaleString("en-US");
+    const dayCount = document.querySelector("#day-count");
+
+    if (dayCount) {
+      dayCount.textContent = days.toLocaleString("en-US");
+    }
+
     // 依照計算模式顯示標題
     const dayLabel = document.querySelector("#day-label");
 
-    dayLabel.textContent = mode === "today"
-      ? "一起走過的"
-      : "相隔日數";
+    if (dayLabel) {
+      dayLabel.textContent = mode === "today"
+        ? "一起走過的"
+        : "相隔日數";
+}
 
   const dayResult = document.querySelector("#day-result");
 
