@@ -277,7 +277,7 @@ if (category) {
     }
 
     // 一般單篇文章
-    const article = item.article;
+    const article = item.type === "article" ? item.article : item;
     const card = document.createElement("a");
       card.className = "article-card";
       if (["birthday", "gallery", "memories"].includes(categoryName)) {
