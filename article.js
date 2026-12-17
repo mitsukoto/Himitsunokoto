@@ -85,6 +85,7 @@ if (article.series_name && seriesNavigation) {
     .select("id, title, series_order, created_at")
     .eq("category", article.category)
     .eq("series_name", article.series_name)
+    .eq("series_type", article.series_type)
     .eq("published", true)
     .order("series_order", { ascending: true })
     .order("created_at", { ascending: true });

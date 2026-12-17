@@ -2,6 +2,7 @@
 (async function() {
   const params = new URLSearchParams(window.location.search);
   const seriesName = params.get("name");
+  const seriesType = params.get("type") || "main";
 
   const titleElement = document.querySelector("#series-title");
   const descriptionElement = document.querySelector("#series-description");
@@ -21,6 +22,7 @@
     .select("id, title, content, display_date, series_name, series_type, series_order")
     .eq("category", "writing")
     .eq("series_name", seriesName)
+    .eq("series_type", seriesType)
     .eq("published", true)
     .order("series_order", { ascending: true })
     .order("created_at", { ascending: true });
@@ -37,10 +39,8 @@
     return;
   }
 
-  const seriesType = seriesArticles[0].series_type;
-
   descriptionElement.textContent =
-    seriesType === "main" ? "主線" : "支線";
+  seriesType === "main" ? "主線" : "支線";
 
   messageElement.replaceChildren();
 

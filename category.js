@@ -212,7 +212,9 @@ if (category) {
           return;
         }
 
-        if (!seriesMap.has(article.series_name)) {
+        const seriesKey = article.series_name + "_" + (article.series_type || "main");
+
+        if (!seriesMap.has(seriesKey)) {
           const seriesItem = {
             type: "series",
             name: article.series_name,
@@ -220,11 +222,11 @@ if (category) {
             articles: []
           };
 
-          seriesMap.set(article.series_name, seriesItem);
+          seriesMap.set(seriesKey, seriesItem);
           displayItems.push(seriesItem);
         }
 
-        seriesMap.get(article.series_name).articles.push(article);
+        seriesMap.get(seriesKey).articles.push(article);
       });
     }
 
@@ -252,7 +254,9 @@ if (category) {
     if (item.type === "series") {
       const card = document.createElement("a");
       card.className = "article-card series-card";
-      card.href = "series.html?name=" + encodeURIComponent(item.name);
+      card.href =
+      "series.html?name=" + encodeURIComponent(item.name) +
+      "&type=" + encodeURIComponent(item.seriesType || "main");
 
       const textArea = document.createElement("div");
       textArea.className = "article-card-text";
