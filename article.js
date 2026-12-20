@@ -77,7 +77,8 @@ if (article.series_name && seriesNavigation) {
 
   // 返回系列目錄
   document.querySelector("#back-series").href =
-    "series.html?name=" + encodeURIComponent(article.series_name);
+  "series.html?name=" + encodeURIComponent(article.series_name) +
+  "&type=" + encodeURIComponent(article.series_type || "main");
 
   // 讀取同系列已公開文章
   const { data: seriesArticles, error: seriesError } = await supabaseClient
