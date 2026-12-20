@@ -202,6 +202,10 @@ if (category) {
     if (categoryName === "writing") {
       const seriesMap = new Map();
       displayItems = [];
+      const seriesTypeOrder = {
+        main: 0,
+        side: 1
+      };
 
       filteredArticles.forEach(article => {
         if (!article.series_name) {
@@ -229,6 +233,38 @@ if (category) {
         seriesMap.get(seriesKey).articles.push(article);
       });
     }
+
+    // 同名系列固定主線在前、支線在後
+    if (categoryName === "writing") {
+      const seriesNames = [
+        ...new Set(
+          displayItems
+            .filter(item => item.type === "series")
+            .map(item => item.name)
+        )
+      ];
+
+      seriesNames.forEach(name => {
+        const mainIndex = displayItems.findIndex(
+          item =>
+            item.type === "series" &&
+            item.name === name &&
+            item.seriesType === "main"
+        );
+
+        const sideIndex = displayItems.findIndex(
+          item =>
+            item.type === "series" &&
+            item.name === name &&
+            item.seriesType === "side"
+        );
+
+        if (mainIndex !== -1 && sideIndex !== -1 && mainIndex > sideIndex) {
+          const [sideItem] = displayItems.splice(sideIndex, 1);
+          displayItems.splice(mainIndex, 0, sideItem);
+        }
+      });
+}
 
     // 計算分頁（系列整體只算一個項目）
     const totalPages = Math.ceil(
