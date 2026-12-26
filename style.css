@@ -661,3 +661,10 @@ a:hover {
   margin: 30px 0;
   text-align: center;
 }
+
+#back-category {
+  display: block !important;
+  width: fit-content;
+  margin: 30px auto;
+  text-align: center;
+}

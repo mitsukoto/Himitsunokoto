@@ -68,6 +68,30 @@ if (galleryArea) {
   }
 }
 
+// 一般分類返回連結
+const backCategory = document.querySelector("#back-category");
+
+const categoryPages = {
+  dream: "category.html?name=dream",
+  story: "category.html?name=story",
+  gallery: "category.html?name=gallery",
+  birthday: "category.html?name=birthday",
+  memories: "category.html?name=memories"
+};
+
+if (!article.series_name && backCategory && categoryPages[article.category]) {
+  backCategory.href = categoryPages[article.category];
+  backCategory.textContent =
+    "← 返回" + {
+      dream: "夢向設定",
+      story: "主要劇情",
+      gallery: "記憶迴廊",
+      birthday: "三月生日",
+      memories: "紀念日"
+    }[article.category];
+  backCategory.style.display = "inline-block";
+}
+
 // 系列閱讀導覽
 const seriesNavigation = document.querySelector("#series-navigation");
 
