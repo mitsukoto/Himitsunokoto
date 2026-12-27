@@ -2,6 +2,7 @@
 // 取得網址上的文章 ID
 const params = new URLSearchParams(window.location.search);
 const articleId = params.get("id");
+const currentTag = params.get("tag");
 
 // 從 Supabase 讀取文章
 (async function() {
@@ -153,6 +154,64 @@ if (article.series_name && seriesNavigation) {
     }
   }
 }
+
+  // 主要劇情：依目前標籤建立上一篇／下一篇
+  if (article.category === "story" && currentTag) {
+
+    const seriesNavigation = document.querySelector("#series-navigation");
+
+    if (seriesNavigation) {
+      seriesNavigation.style.display = "block";
+
+      // 主要劇情不使用系列目錄連結
+      document.querySelector("#back-series").style.display = "none";
+
+      // 讀取同標籤的已公開文章
+      const { data: taggedArticles, error: taggedError } = await supabaseClient
+        .from("articles")
+        .select("id, title, created_at")
+        .eq("category", "story")
+        .eq("published", true)
+        .contains("tags", [currentTag])
+        .order("created_at", { ascending: true });
+
+      if (taggedError) {
+        console.error("讀取標籤文章失敗：", taggedError);
+      } else if (taggedArticles) {
+
+        const currentIndex = taggedArticles.findIndex(
+          item => item.id === article.id
+        );
+
+        const previousLink = document.querySelector("#previous-article");
+        const nextLink = document.querySelector("#next-article");
+
+        // 上一篇
+        if (currentIndex > 0) {
+          const previousArticle = taggedArticles[currentIndex - 1];
+
+          previousLink.href =
+            "article.html?id=" + encodeURIComponent(previousArticle.id) +
+            "&tag=" + encodeURIComponent(currentTag);
+
+          previousLink.textContent = "← 上一篇：" + previousArticle.title;
+          previousLink.style.display = "inline-block";
+        }
+
+        // 下一篇
+        if (currentIndex !== -1 && currentIndex < taggedArticles.length - 1) {
+          const nextArticle = taggedArticles[currentIndex + 1];
+
+          nextLink.href =
+            "article.html?id=" + encodeURIComponent(nextArticle.id) +
+            "&tag=" + encodeURIComponent(currentTag);
+
+          nextLink.textContent = "下一篇：" + nextArticle.title + " →";
+          nextLink.style.display = "inline-block";
+        }
+      }
+    }
+  }
 
   // 顯示文章內容
   const parsedContent = marked.parse(article.content || "");

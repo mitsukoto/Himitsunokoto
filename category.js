@@ -325,6 +325,10 @@ if (category) {
       }
       card.href = "article.html?id=" + encodeURIComponent(article.id);
 
+      if (categoryName === "story" && currentSelectedTag) {
+        card.href += "&tag=" + encodeURIComponent(currentSelectedTag);
+      }
+
       // 抓取文章內容中的第一張圖片
       // 建立文字區塊
 const textArea = document.createElement("div");
