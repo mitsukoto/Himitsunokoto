@@ -668,3 +668,19 @@ a:hover {
   margin: 30px auto;
   text-align: center;
 }
+
+/* About Me 首頁入口 */
+.about-link {
+  display: block;
+  width: fit-content;
+  margin: -50px auto 50px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #a18e80;
+  text-decoration: none;
+}
+
+.about-link:hover {
+  color: #79695f;
+}
