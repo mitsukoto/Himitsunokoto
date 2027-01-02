@@ -129,6 +129,21 @@
           min="1"
           placeholder="例如：1"
 >
+        <label for="article-publish-mode">發布方式</label>
+        <select id="article-publish-mode">
+          <option value="now">立即發布</option>
+          <option value="scheduled">預約發布</option>
+          <option value="draft">儲存為草稿</option>
+        </select>
+
+        <div id="scheduled-publish-area" style="display: none;">
+          <label for="article-scheduled-at">預定發布時間</label>
+          <input
+            type="datetime-local"
+            id="article-scheduled-at"
+          >
+        </div>
+
 
         <label for="article-content">文章內容</label>
         <div id="article-rich-editor"></div>

@@ -35,6 +35,7 @@ export default defineConfig({
         settings: "settings.html",
         settingCategory: "setting-category.html",
         specialThanks: "special-thanks.html",
+        about: "about.html",
         series: "series.html"
       }
     }

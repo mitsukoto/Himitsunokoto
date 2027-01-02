@@ -1,6 +1,18 @@
 
 const form = document.querySelector("#article-form");
 
+// 預約發布欄位
+const publishModeInput = document.querySelector("#article-publish-mode");
+const scheduledPublishArea = document.querySelector("#scheduled-publish-area");
+
+publishModeInput.addEventListener("change", function () {
+  if (publishModeInput.value === "scheduled") {
+    scheduledPublishArea.style.display = "block";
+  } else {
+    scheduledPublishArea.style.display = "none";
+  }
+});
+
 const titleInput = document.querySelector("#article-title");
 const categoryInput = document.querySelector("#article-category");
 const dateInput = document.querySelector("#article-date");
@@ -132,7 +144,18 @@ form.addEventListener("submit", async function(event) {
   event.preventDefault();
  
 
-  const articleData = {
+  // 取得發布設定
+const publishMode = publishModeInput.value;
+const scheduledAtInput = document.querySelector("#article-scheduled-at");
+
+// 預約發布必須設定時間
+if (publishMode === "scheduled" && !scheduledAtInput.value) {
+  message.textContent = "請設定預定發布時間。";
+  return;
+}
+
+// 建立文章資料
+const articleData = {
   category: categoryInput.value,
   title: titleInput.value.trim(),
   display_date: dateInput.value
@@ -140,6 +163,12 @@ form.addEventListener("submit", async function(event) {
     : "",
   show_elapsed_days: document.querySelector("#article-show-elapsed-days").checked,
   sort_order: Number(sortOrderInput.value) || 0,
+
+  // 發布設定
+  published: publishMode === "now",
+  scheduled_at: publishMode === "scheduled"
+    ? new Date(scheduledAtInput.value).toISOString()
+    : null,
 
   // 系列設定
   series_name: document.querySelector("#article-series-name").value.trim() || null,
@@ -275,12 +304,12 @@ form.addEventListener("submit", async function(event) {
   } else {
 
     // 新增文章
+    // 新增文章
     const result = await supabaseClient
       .from("articles")
       .insert([
         {
-          ...articleData,
-          published: true
+          ...articleData
         }
       ])
       .select("id")
@@ -394,7 +423,7 @@ async function loadAdminArticles() {
 
   const { data: articles, error } = await supabaseClient
     .from("articles")
-    .select("id, category, title, display_date, content, published, cover_url, tags, sort_order, show_elapsed_days, series_name, series_type, series_order")
+    .select("id, category, title, display_date, content, published, scheduled_at, cover_url, tags, sort_order, show_elapsed_days, series_name, series_type, series_order")
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
 
@@ -467,6 +496,35 @@ function getCategoryList(categoryName) {
   const date = document.createElement("p");
   date.textContent = article.display_date || "";
 
+  // 顯示發布狀態
+  const publishStatus = document.createElement("p");
+
+  if (article.published) {
+    publishStatus.textContent = "狀態：已發布";
+    publishStatus.style.color = "#39845b";
+
+  } else if (article.scheduled_at) {
+    const scheduledDate = new Date(article.scheduled_at);
+
+    publishStatus.textContent =
+      "狀態：預約發布｜" +
+      scheduledDate.toLocaleString("zh-TW", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+
+    publishStatus.style.color = "#477da8";
+
+  } else {
+    publishStatus.textContent = "狀態：草稿";
+    publishStatus.style.color = "#888";
+}
+
   const category = document.createElement("p");
   category.textContent = article.category;
   // 顯示文章圖片縮圖
@@ -487,6 +545,33 @@ function getCategoryList(categoryName) {
   : "";
   document.querySelector("#article-show-elapsed-days").checked =
   article.show_elapsed_days || false;
+  // 還原發布設定
+  const publishModeInput = document.querySelector("#article-publish-mode");
+  const scheduledAtInput = document.querySelector("#article-scheduled-at");
+  const scheduledPublishArea = document.querySelector("#scheduled-publish-area");
+
+  if (article.scheduled_at && !article.published) {
+    publishModeInput.value = "scheduled";
+
+    const scheduledDate = new Date(article.scheduled_at);
+
+    const localDateTime = new Date(
+      scheduledDate.getTime() - scheduledDate.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 16);
+
+    scheduledAtInput.value = localDateTime;
+    scheduledPublishArea.style.display = "block";
+
+  } else if (article.published) {
+    publishModeInput.value = "now";
+    scheduledAtInput.value = "";
+    scheduledPublishArea.style.display = "none";
+
+  } else {
+    publishModeInput.value = "draft";
+    scheduledAtInput.value = "";
+    scheduledPublishArea.style.display = "none";
+}
   // 還原系列設定
   document.querySelector("#article-series-name").value =
     article.series_name || "";
@@ -706,7 +791,15 @@ if (existingImagesError) {
   tags.textContent = article.tags && article.tags.length > 0
     ? `標籤：${article.tags.join("、")}`
     : "尚無標籤";
-  item.append(title, date, category, tags, editButton, deleteButton);
+  item.append(
+  title,
+  date,
+  publishStatus,
+  category,
+  tags,
+  editButton,
+  deleteButton
+);
   getCategoryList(article.category).appendChild(item);
   console.log("文章已加入列表：", articleList.innerHTML);
 
